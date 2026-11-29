@@ -264,7 +264,7 @@ local function on_enter()
       modes = {
         char = {
           config = false,
-          label = { exclude = ";hjkliardc" },
+          label = { exclude = ";hjkliardco" },
           jump_labels = true,
           highlight = { backdrop = false },
           char_actions = function(motion)
