@@ -3,7 +3,7 @@ show_hidden = true
 
 [opener]
 edit = [
-  { run = "nvim %s", block = true, for = "windows" },
+  { run = "nvim %s", block = true, desc = "Open with nvim" },
 ]
 
 [open]
