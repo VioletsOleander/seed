@@ -8,6 +8,13 @@ $env.config.edit_mode = 'vi'
 $env.config.keybindings ++= [
     # Vim mode
     {
+        name: 'ctrl-; confirm'
+        modifier: Control
+        keycode: Char_u00003b
+        mode: [Vi_Insert]
+        event: {send: Enter}
+    }
+    {
         name: 'ctrl-[ escape'
         modifier: Control
         keycode: Char_u00005b
