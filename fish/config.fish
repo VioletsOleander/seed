@@ -33,7 +33,7 @@ if status is-interactive
     abbr --add gbd git branch -D
     abbr --add cls clear
 
-    abbr --add conf $EDITOR ~/.config/fish/config.fish
+    abbr --add conf $EDITOR ~/codespace/seed/fish/config.fish
 
     # Keybinds.
 
@@ -42,6 +42,7 @@ if status is-interactive
     bind --user -M insert ctrl-j down-or-search
     bind --user -M insert ctrl-k up-or-search
     bind --user -M insert ctrl-f nextd-or-forward-word
+    bind --user -M insert ctrl-\; execute
     bind --user L end-of-line
     bind --user H beginning-of-line
 
