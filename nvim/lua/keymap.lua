@@ -183,8 +183,11 @@ map({ "n", "i" }, "<MiddleMouse>", "<Nop>")
 
 -- Insert/Visual/Select mode to normal mode.
 -- In CTRL-X CTRL-L mode this will not work because vim does not allow this, which is kind of annoying sometimes.
-map({ "i", "v", "x", "c" }, "<C-l>", "<Esc>", { desc = "Switch to normal mode." })
+map({ "i", "v", "c" }, "<C-l>", "<Esc>", { desc = "Switch to normal mode." })
 
 -- Terminal mode to normal mode.
 map("n", "<C-q>", "<Nop>", { desc = "Nop." })
 map("t", "<C-q>", [[<C-\><C-n>]], { desc = "Switch from terminal mode to normal mode." })
+
+-- Enter
+map({ "n", "v", "i", "c" }, "<C-;>", "<CR>", { desc = "Enter" })
