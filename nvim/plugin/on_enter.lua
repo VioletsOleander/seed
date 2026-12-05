@@ -81,6 +81,18 @@ local function on_enter()
         end
       end,
     })
+
+    vim.api.nvim_create_autocmd("User", {
+      group = vim.api.nvim_create_augroup("user", { clear = false }),
+      pattern = "MiniFilesWindowOpen",
+      callback = function(ev)
+        local win = ev.data.win_id
+
+        local config = vim.api.nvim_win_get_config(win)
+        config.border = "single"
+        vim.api.nvim_win_set_config(win, config)
+      end,
+    })
   end)
 
   --- Mini.move.

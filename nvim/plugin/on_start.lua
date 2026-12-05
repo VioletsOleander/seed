@@ -157,6 +157,7 @@ safely(function()
             ["<Esc>"] = { "close", mode = { "i", "n" } },
             ["<C-q>"] = { "close", mode = { "i", "n" } },
             ["<M-q>"] = { "qflist", mode = { "i", "n" } },
+            ["<C-;>"] = { "confirm", mode = { "i", "n" } },
             ["/"] = { "focus_list", mode = { "i", "n" } },
           },
         },
