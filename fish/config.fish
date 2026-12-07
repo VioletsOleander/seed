@@ -27,8 +27,8 @@ if status is-interactive
     abbr --add gp git push
     abbr --add gr git restore
     abbr --add gs git status
-    abbr --add gw git switch
 
+    abbr --add gsw git switch
     abbr --add gll git log --all --oneline --graph -20
     abbr --add gbd git branch -D
     abbr --add cls clear
