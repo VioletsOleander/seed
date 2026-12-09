@@ -75,10 +75,7 @@ local function on_enter()
       pattern = "MiniFilesActionDelete",
       callback = function(ev)
         local buf = vim.fn.bufnr(ev.data.from)
-
-        if buf ~= -1 and vim.api.nvim_buf_is_loaded(buf) then
-          vim.api.nvim_buf_delete(buf, { force = true })
-        end
+        vim.bo[buf].buftype = "nofile"
       end,
     })
 
