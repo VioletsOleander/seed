@@ -132,3 +132,9 @@ o.swapfile = false
 
 -- Open command-line window
 o.cedit = "<C-g>"
+
+-- Not show ssh host in statusline
+require("util").safely(function()
+  local default_statusline = vim.api.nvim_get_option_info2("statusline").default
+  o.statusline = default_statusline:sub(assert(default_statusline:find("%<%f", 1, true)))
+end)
