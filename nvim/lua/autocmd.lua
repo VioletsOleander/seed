@@ -14,18 +14,22 @@ au("BufRead", {
 -- This is more versatile than opt.autowrite.
 au({ "BufLeave", "FocusLost" }, {
   group = group,
-  callback = function()
+  callback = function(ev)
+    local buf = ev.buf
+    local fname = vim.api.nvim_buf_get_name(buf)
+
     -- Invalid buffer, non-normal buffer, or unnamed buffer.
-    if
-      not vim.api.nvim_buf_is_valid(0)
-      or vim.bo.buftype ~= ""
-      or vim.api.nvim_buf_get_name(0) == ""
-    then
+    if not vim.api.nvim_buf_is_valid(buf) or vim.bo[buf].buftype ~= "" or fname == "" then
       return
     end
 
     -- Not editable buffer.
-    if not vim.bo.modifiable or vim.bo.readonly then
+    if not vim.bo[buf].modifiable or vim.bo[buf].readonly then
+      return
+    end
+
+    -- Corresponding file does not exist.
+    if not vim.uv.fs_stat(fname) then
       return
     end
 
