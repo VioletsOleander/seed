@@ -2,6 +2,14 @@ local map = vim.keymap.set
 
 --- Motions.
 
+-- Goto next/prev visual line.
+map({ "n", "x" }, "j", function()
+  return vim.v.count == 0 and "gj" or "j"
+end, { expr = true, desc = "Goto next visual line if no count is given" })
+map({ "n", "x" }, "k", function()
+  return vim.v.count == 0 and "gk" or "k"
+end, { expr = true, desc = "Goto prev visual line if no count is given" })
+
 -- Goto line start/end.
 map({ "n", "x", "o" }, "H", "^", { desc = "Goto line start." })
 map({ "n", "x", "o" }, "L", "$", { desc = "Goto line end." })
@@ -96,7 +104,7 @@ map("n", "ga", vim.diagnostic.open_float, { desc = "Show diagnostics" })
 
 -- LSP actions.
 map("n", "<Leader>r", vim.lsp.buf.rename, { desc = "Rename symbol" })
-map({ "n", "v" }, "<Leader>a", vim.lsp.buf.code_action, { desc = "Code action" })
+map({ "n", "x" }, "<Leader>a", vim.lsp.buf.code_action, { desc = "Code action" })
 
 --- Edit.
 
