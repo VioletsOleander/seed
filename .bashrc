@@ -16,8 +16,8 @@ function path_append() {
 
 # Env
 
-path_prepend "~/.cargo/bin"
-path_prepend "~/.local/bin"
+path_prepend "$HOME/.cargo/bin"
+path_prepend "$HOME/.local/bin"
 
 export EDITOR=nvim
 export MANPAGER="nvim -c Man!"
