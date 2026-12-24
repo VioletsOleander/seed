@@ -179,8 +179,13 @@ map("i", "<C-d>", "<C-f>", { desc = "Indent current line." })
 
 --- Others
 
--- Clear highlight.
-map("n", "<Leader>d", "<Cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+-- Clear screen.
+map(
+  "n",
+  "<Leader>d",
+  '<Cmd>nohlsearch|call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)<CR>',
+  { desc = "Clear search highlight and multi cursor" }
+)
 map("n", "zz", function()
   vim.cmd("normal! zz")
   vim.cmd("nohlsearch")
