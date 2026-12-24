@@ -183,13 +183,14 @@ map("i", "<C-d>", "<C-f>", { desc = "Indent current line." })
 map(
   "n",
   "<Leader>d",
-  '<Cmd>nohlsearch|call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)<CR>',
-  { desc = "Clear search highlight and multi cursor" }
+  "<Cmd>nohlsearch|call nvim_buf_clear_namespace(0, nvim_create_namespace('nvim.multicursor'), 0, -1)<CR>",
+  { desc = "Clear search highlight and multicursor" }
 )
 map("n", "zz", function()
   vim.cmd("normal! zz")
   vim.cmd("nohlsearch")
-end, { desc = "Make cursor line in screen center and clear highlight." })
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Make cursor line in screen center and clear highlight and multicursor." })
 
 -- Disable middle mouse paste.
 map({ "n", "i" }, "<MiddleMouse>", "<Nop>")
