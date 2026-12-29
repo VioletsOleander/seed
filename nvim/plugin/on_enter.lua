@@ -119,7 +119,12 @@ local function on_enter()
         -- assignment
         m = spec_treesitter({ a = "@assignment.outer", i = "@assignment.inner" }),
       },
-      mappings = { around_next = "", inside_next = "" },
+      mappings = {
+        around_next = "",
+        inside_next = "",
+        around_last = "",
+        inside_last = "",
+      },
     }
 
     require("mini.ai").setup(opts)
