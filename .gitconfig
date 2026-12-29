@@ -30,6 +30,12 @@
     navigate = true    # use n and N to move between diff sections
     hyperlinks = true
     line-numbers = true
+    file-modified-label = ""
+    hunk-label = ""
+    hunk-header-style = "raw"
+    hunk-header-decoration-style = "blue"
+    minus-emph-style = "minus-style"
+    plus-emph-style = "plus-style"
 [push]
 	autoSetupRemote = true
 [log]
