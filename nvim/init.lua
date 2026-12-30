@@ -59,7 +59,7 @@ vim.lsp.enable({
   "ruff",
   "rust_analyzer",
   "svelte",
-  "taplo",
+  "tombi",
   "texlab",
   "tinymist",
   "ty",
